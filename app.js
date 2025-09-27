@@ -24,6 +24,21 @@ function About() {
   );
 }
 
+function PostLinkedin() {
+  return (
+    <section>
+      <h2>Mon dernier post Linkedin</h2>
+      <div className="linkedin-embed">
+        <iframe 
+          src="https://www.linkedin.com/embed/feed/update/urn:li:share:7377667405545910272?collapsed=1" 
+          title="Post intégré" 
+          allowFullScreen
+        ></iframe>
+      </div>
+    </section>
+  );
+};
+
 function Skills() {
   const skills = ["HTML", "CSS", "JavaScript", "React", "Node JS"];
   return (
@@ -106,51 +121,29 @@ function Bénévolat() {
   );
 };
 
-function Autres() {
-  return (
-    <section>
-      <h2>Autres travails</h2>
-      <p><strong>Manutentionnaire - ViaPoste - Intérimaire - juillet 2025</strong></p>
-      <p>Compétences :</p>
-      <p>- Rigueur</p>
-      <p>- Réactivité</p>
-      <br />
-      <p><strong>Employé polyvalent - Boulangerie Marie Blachère - CDD - avril 2025 à juin 2025</strong></p>
-      <p>Compétences :</p>
-      <p>- Plonge</p>
-      <p>- Plaquage de viennoiseries</p>
-      <br />
-      <p><strong>Employé polyvalent - McDonald's - CDI - mars 2025 à avril 2025</strong></p>
-      <p>Compétences :</p>
-      <p>- Gestion du stress</p>
-      <p>- Travail en équipe</p>
-      <p>- Cuisine</p>
-      <p>- Plonge</p>
-      <p>- Service à table</p>
-      <br />
-      <p><strong>Employé polyvalent - Epicerie Multi-Services - CDD - septembre 2023 à décembre 2023</strong></p>
-      <p>Compétences :</p>
-      <p>- Décoration</p>
-      <p>- Sens de l'organisation</p>
-      <p>- Mise en rayon</p>
-      <p>- Facing</p>
-      <p>- Réception de commande</p>
-      <p>- Passage de commande</p>
-      <br />
-      <p><strong>Stagiaire - Epicerie Multi-Services - juillet 2022</strong></p>
-      <p>Compétences :</p>
-      <p>- Mise en rayon</p>
-      <p>- Gestion des archives</p>
-      <p>- Facing</p>
-      <p>- Rangement de la réserve</p>
-      <br />
-      <p><strong>Stagiaire - Epicerie Multi-Services - décembre 2021</strong></p>
-      <p>Compétences :</p>
-      <p>- Mise en rayon</p>
-      <p>- Réception des commandes</p>
-      <p>- Aide au passage de commandes</p>
-    </section>
-  );
+function MapCV() {
+  React.useEffect(() => {
+    const map = L.map("map-cv").setView([47.59, 1.52], 11);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>',
+    }).addTo(map);
+
+    const jobs = [
+      { coords: [47.713038, 1.507318], label: "ViaPoste - Mer - Intérim - Juillet 2025 <br> Rigueur <br> Réactivité" },
+      { coords: [47.819071, 1.640989], label: "Marie Blachère - Messas - CDD - Avril 2025 à Juin 2025 <br> Plonge <br> Plaquage de viennoiseries" },
+      { coords: [47.76688, 1.61284], label: "McDonald's - Tavers - CDI - Mars 2025 à Avril 2025 <br> Service à table <br> Plonge <br> Cuisine <br> Gestion du stress <br> Travail en équipe" },
+      { coords: [47.796975, 1.523960], label: "Epicerie Multi-Services - Josnes - CDD - Septembre 2023 à Décembre 2023 <br> Décoration <br> Sens de l'organisation <br> Mise en rayon <br> Facing <br> Réception de commandes <br> Passage de commande" },
+      { coords: [47.796940, 1.523925], label: "Epicerie Multi-Services - Josnes - Stage - Juillet 2022 <br> Mise en rayon <br> Gestion des archives" },
+      { coords: [47.796900, 1.523900], label: "Epicerie Multi-Services - Josnes - Stage - Décembre 2021 <br> Mise en rayon <br> Commerce <br> Facing <br> Vente" },
+    ];
+
+    jobs.forEach(job =>
+      L.marker(job.coords).addTo(map).bindPopup(`<b>${job.label}</b>`)
+    );
+  }, []);
+
+  return <div id="map-cv"></div>;
 }
 
 function Contact() {
@@ -159,6 +152,7 @@ function Contact() {
       <h2>Contact</h2>
       <p>Email: <a href="mailto:elo.robert41@gmail.com">elo.robert41@gmail.com</a></p>
       <p>Téléphone: <a href="tel:0777832765" rel="nofollow">07.77.83.27.65</a></p>
+      <a class="libutton" href="https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&followMember=eloise-robert-0b36902a6" target="_blank">Suis-moi sur LinkedIn</a>
     </section>
   );
 }
@@ -168,11 +162,12 @@ function App() {
     <main>
       <Header />
       <About />
+      <PostLinkedin />
       <Skills />
       <Formations />
       <Projects />
       <Bénévolat />
-      <Autres />
+      <MapCV />
       <Contact />
     </main>
   );
